@@ -5,3 +5,4 @@
 # For convenience
 /ignore/
 *.tmp
+*.DS_Store
