@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://bumlg4h3vhrwn"]
 
 [ext_resource type="Script" uid="uid://b6hlioih36f4x" path="res://scenes/player/player.gd" id="1_8afob"]
+[ext_resource type="Texture2D" uid="uid://8lvjyrnc635g" path="res://misc_assets/icon.svg" id="2_dovo2"]
 
 [node name="Player" type="Node2D" unique_id=265307203]
 script = ExtResource("1_8afob")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1681290695]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_dovo2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=691887983]
