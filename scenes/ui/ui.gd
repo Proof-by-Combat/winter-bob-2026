@@ -1,4 +1,5 @@
 extends Node2D
+class_name UI
 
 @onready var dialog_text = $DialogText
 @onready var selection_box = $SelectionBox
@@ -6,11 +7,32 @@ extends Node2D
 @onready var history_text = $HistoryText
 @onready var dialog_toggle = $DialogToggle
 
+## Used for communicating the click action being done in Player
+## 
+## Possible values: 
+##	WAITING - not currently looking for input
+##	MOVE - awaiting a valid move 
+##	FIREBALL - awaiting a valid fireball target
+##	LIGHTNING - awaiting a valid lightning target
+##	SMITE - awaiting a valid smite target
+enum Action {
+	WAITING,
+	MOVE,
+	FIREBALL,
+	LIGHTNING,
+	SMITE
+}
+
+var awaiting: Action = Action.WAITING
+
 
 var initial_selection_text = "[url=move]MOVE[/url]\n[url=attack]ATTACK[/url]\n[url=block]BLOCK[/url]"
-#var initial_selection_text = "[url=attack]ATTACK[/url]\n[url=block]BLOCK[/url]"
 var movement_selection_text = "[url=up]UP[/url]\n[url=right]RIGHT[/url]\n[url=down]DOWN[/url]\n[url=left]LEFT[/url]\n[url=back]BACK[/url]"
 var attack_selection_text = "[url=fireball]FIREBALL[/url]\n[url=lightning]LIGHTNING[/url]\n[url=smite]SMITE[/url]\n[url=back]BACK[/url]\n"
+var back_attack_selection_text = "[url=attack]BACK[/url]"
+var back_selection_text = "[url=back]BACK[/url]"
+var waiting_selection_text = ""
+
 var selection_border = 5 #size between edge of selection text and selection box
 
 # Called when the node enters the scene tree for the first time.
@@ -37,38 +59,40 @@ func update_selection_text(string : String) -> void:
 	selection_box.polygon[1].y = _y
 	selection_box.polygon[2].y = _y
 
+func start_selection() -> void:
+	update_selection_text(initial_selection_text)
+	
+func start_wait() -> void:
+	update_selection_text("")
+	awaiting = Action.WAITING
+
 func _on_meta_clicked(meta):
 	match meta:
+		"back":
+			awaiting = Action.WAITING
+			update_selection_text(initial_selection_text)
 		"move":
-			update_selection_text(movement_selection_text)
+			awaiting = Action.MOVE
+			update_selection_text(back_selection_text)
 		"attack":
+			awaiting = Action.MOVE
 			update_selection_text(attack_selection_text)
 		"block":
+			awaiting = Action.MOVE
 			update_selection_text(initial_selection_text)
 			update_dialog("Player blocked!")
-		"up":
-			update_selection_text(initial_selection_text)
-			update_dialog("Player moved up!")
-		"down":
-			update_selection_text(initial_selection_text)
-			update_dialog("Player moved down!")
-		"left":
-			update_selection_text(initial_selection_text)
-			update_dialog("Player moved left!")
-		"right":
-			update_selection_text(initial_selection_text)
-			update_dialog("Player moved right!")
 		"fireball":
-			update_selection_text(initial_selection_text)
+			awaiting = Action.FIREBALL
+			update_selection_text(back_attack_selection_text)
 			update_dialog("Player casted Fireball!")
 		"lightning":
-			update_selection_text(initial_selection_text)
+			awaiting = Action.LIGHTNING
+			update_selection_text(back_attack_selection_text)
 			update_dialog("Player casted Lightning!")
 		"smite":
-			update_selection_text(initial_selection_text)
+			awaiting = Action.SMITE
+			update_selection_text(back_attack_selection_text)
 			update_dialog("Player casted Smite!")
-		"back":
-			update_selection_text(initial_selection_text)
 		
 		_:
 			update_selection_text("BWOOP\nBWOOP")
