@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cmbo6c64tok52"]
+
+[ext_resource type="Script" uid="uid://dk3sss278v54i" path="res://scenes/ui/ui.gd" id="1_d2gw2"]
+
+[node name="Ui" type="Node2D" unique_id=1464000085]
+script = ExtResource("1_d2gw2")
+
+[node name="_DialogBox" type="Polygon2D" parent="." unique_id=1691332132]
+color = Color(0, 0, 0, 0.35686275)
+polygon = PackedVector2Array(0, 648, 0, 512, 384, 512, 384, 648)
+
+[node name="SelectionBox" type="Polygon2D" parent="." unique_id=1205012584]
+position = Vector2(896, -1176)
+scale = Vector2(0.6666667, 2.8235295)
+color = Color(0, 0, 0, 0.35686275)
+polygon = PackedVector2Array(0, 648, 0, 512, 384, 512, 384, 648)
+
+[node name="DialogText" type="RichTextLabel" parent="." unique_id=690484089]
+offset_top = 512.0
+offset_right = 384.0
+offset_bottom = 648.0
+bbcode_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectionText" type="RichTextLabel" parent="." unique_id=904508533]
+offset_left = 896.0
+offset_top = 272.0
+offset_right = 1136.0
+offset_bottom = 640.0
+bbcode_enabled = true
+text = "ksjnf
+wlfdjvn
+ksjnbvw"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="HistoryText" type="RichTextLabel" parent="." unique_id=835788584]
+offset_top = 512.0
+offset_right = 384.0
+offset_bottom = 648.0
+scroll_following = true
+
+[node name="DialogToggle" type="Button" parent="." unique_id=555477654]
+offset_left = 384.0
+offset_top = 608.0
+offset_right = 448.0
+offset_bottom = 648.0
+text = "History"

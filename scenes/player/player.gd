@@ -3,7 +3,9 @@ extends Node2D
 class_name Player
 
 @export var collision_grid: TileMapLayer
-var grid_position: Vector2i = Vector2i.ZERO
+@onready var ui = $"../Ui"
+
+var grid_position: Vector2i = Vector2i(5,5)
 var target_position: Vector2
 
 const _up:    Vector2i = Vector2i( 0,  1)
@@ -39,12 +41,13 @@ func _input(event: InputEvent) -> void:
 		if data:
 			pass
 		else:
-			_action.type = Actions.Action.move
-			_action.target = grid_cord - grid_position
-			_action.is_done = _done_moving
-			_action.step = _continue_move
-			_action.start = _start_move
-			_player_state = STATE.input_validating
+			if (ui.awaiting == ui.Action.MOVE):
+				_action.type = Actions.Action.move
+				_action.target = grid_cord - grid_position
+				_action.is_done = _done_moving
+				_action.step = _continue_move
+				_action.start = _start_move
+				_player_state = STATE.input_validating
 
 
 func _is_valid_move(target: Vector2i):
@@ -92,6 +95,7 @@ func start():
 func step():
 	if _player_state == STATE.input_validating:
 		if _is_valid_action():
+			ui.start_wait()
 			_action.start.call()
 			_player_state = STATE.doing_action
 		else:
@@ -101,6 +105,7 @@ func step():
 		_action.step.call()
 		if _action.is_done.call():
 			_player_state = STATE.done
+			ui.start_selection()
 			print("Turn Over")
 
 
