@@ -9,5 +9,3 @@ script = ExtResource("1_8afob")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1681290695]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_dovo2")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=691887983]

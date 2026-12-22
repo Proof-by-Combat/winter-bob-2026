@@ -17,6 +17,8 @@ config/icon="res://misc_assets/icon.svg"
 [autoload]
 
 Rules="*uid://y8vkeempvhed"
+Turn="*uid://dfmi3tyu66une"
+Actions="*uid://o6awsuaglqsb"
 
 [display]
 
