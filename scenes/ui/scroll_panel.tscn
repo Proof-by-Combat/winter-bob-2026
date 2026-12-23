@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://2xaukhbfhsa4"]
+
+[ext_resource type="Texture2D" uid="uid://uq5qhfhrawc2" path="res://scenes/ui/assets/scroll.png" id="1_chjlc"]
+
+[node name="NinePatchRect" type="NinePatchRect" unique_id=1731889639]
+texture_filter = 1
+offset_right = 64.0
+offset_bottom = 64.0
+texture = ExtResource("1_chjlc")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1

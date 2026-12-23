@@ -3,6 +3,117 @@
 [ext_resource type="Texture2D" uid="uid://bh463fw5kqqk5" path="res://scenes/player/rig/player.png" id="1_6fx2p"]
 [ext_resource type="Script" uid="uid://e87ulyrgs0m1" path="res://scenes/player/rig/player_rig.gd" id="1_elps8"]
 
+[sub_resource type="Animation" id="Animation_dyd5i"]
+resource_name = "Dead"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerRig/TextureFilterSetter/Torso/RightThighSocket:rotation")
+tracks/0/interp = 4
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.70000005),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.4280971, 6.298802]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerRig/TextureFilterSetter/Torso/RightThighSocket/RightLegSocket:rotation")
+tracks/1/interp = 4
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerRig/TextureFilterSetter/Torso/LeftThighSocket:rotation")
+tracks/2/interp = 4
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.6333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.48531404, 6.3592]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PlayerRig/TextureFilterSetter/Torso/LeftThighSocket/LeftLegSocket:rotation")
+tracks/3/interp = 4
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PlayerRig/TextureFilterSetter/Torso:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, -6)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PlayerRig/TextureFilterSetter/Torso/RightArmSocket:rotation")
+tracks/5/interp = 4
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.8333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.6794736, 6.435066]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PlayerRig/TextureFilterSetter/Torso/LeftArmSocket:rotation")
+tracks/6/interp = 4
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.41713369122664434, 6.475031]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PlayerRig/TextureFilterSetter/Torso/RightArmSocket/RightHandSocket:rotation")
+tracks/7/interp = 4
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.45161194, 6.491995]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("PlayerRig/TextureFilterSetter/Torso:rotation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -1.5707964]
+}
+
 [sub_resource type="Animation" id="Animation_ote4f"]
 resource_name = "Hurt"
 length = 0.53333336
@@ -465,6 +576,7 @@ tracks/8/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_elps8"]
 _data = {
+&"Dead": SubResource("Animation_dyd5i"),
 &"Hurt": SubResource("Animation_ote4f"),
 &"Idle": SubResource("Animation_hwa6m"),
 &"RESET": SubResource("Animation_elps8"),
@@ -505,11 +617,12 @@ texture_filter = 1
 
 [node name="Torso" type="Sprite2D" parent="TextureFilterSetter" unique_id=1017161584]
 position = Vector2(-1, -6)
-rotation = -0.2040236
+rotation = -0.02001311
 texture = SubResource("AtlasTexture_gnyt7")
 
 [node name="RightThighSocket" type="Node2D" parent="TextureFilterSetter/Torso" unique_id=1789396519]
 position = Vector2(-2, 10)
+rotation = 6.2669916
 
 [node name="RightThigh" type="Sprite2D" parent="TextureFilterSetter/Torso/RightThighSocket" unique_id=825066841]
 z_index = -1
@@ -526,6 +639,7 @@ texture = SubResource("AtlasTexture_hwa6m")
 
 [node name="LeftThighSocket" type="Node2D" parent="TextureFilterSetter/Torso" unique_id=1166809908]
 position = Vector2(2, 7)
+rotation = 6.253029
 
 [node name="LeftThigh" type="Sprite2D" parent="TextureFilterSetter/Torso/LeftThighSocket" unique_id=1682574104]
 self_modulate = Color(0.5489626, 0.5489626, 0.54896253, 1)
@@ -553,6 +667,7 @@ texture = SubResource("AtlasTexture_elps8")
 
 [node name="RightArmSocket" type="Node2D" parent="TextureFilterSetter/Torso" unique_id=304739303]
 position = Vector2(-7, -4)
+rotation = 6.243349
 
 [node name="RightArm" type="Sprite2D" parent="TextureFilterSetter/Torso/RightArmSocket" unique_id=2105220683]
 z_index = 1
@@ -561,6 +676,7 @@ texture = SubResource("AtlasTexture_0ghly")
 
 [node name="RightHandSocket" type="Node2D" parent="TextureFilterSetter/Torso/RightArmSocket" unique_id=814373095]
 position = Vector2(0, 12)
+rotation = 6.255772
 
 [node name="RightHand" type="Sprite2D" parent="TextureFilterSetter/Torso/RightArmSocket/RightHandSocket" unique_id=501309718]
 z_index = 1
@@ -569,6 +685,7 @@ texture = SubResource("AtlasTexture_ote4f")
 
 [node name="LeftArmSocket" type="Node2D" parent="TextureFilterSetter/Torso" unique_id=854763171]
 position = Vector2(6, -9)
+rotation = 6.2578673
 
 [node name="LeftArm" type="Sprite2D" parent="TextureFilterSetter/Torso/LeftArmSocket" unique_id=534710620]
 self_modulate = Color(0.5489626, 0.5489626, 0.54896253, 1)
